@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harshit Saharan — Portfolio</title>
+  <meta name="description"
+    content="Professional portfolio of Harshit Saharan — BCA Student, aspiring developer with skills in Java, C, HTML & CSS." />
+  <meta name="keywords" content="Harshit Saharan, portfolio, BCA student, web developer, Java, CSS, HTML" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Ambient canvas background -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Floating geometric decorations -->
+  <div class="geo-ring geo-ring-1"></div>
+  <div class="geo-ring geo-ring-2"></div>
+  <div class="geo-dot geo-dot-1"></div>
+  <div class="geo-dot geo-dot-2"></div>
+  <div class="geo-line geo-line-1"></div>
+  <div class="geo-line geo-line-2"></div>
+  <div class="flare flare-teal"></div>
+  <div class="flare flare-orange"></div>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">HS<span class="dot">.</span></div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire
+      Me</button>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-text" id="heroText">
+        <p class="hero-greeting">Hello, I'm</p>
+        <h1 class="hero-name">Harshit<br /><span class="accent">Saharan</span></h1>
+        <div class="hero-role-wrapper">
+          <span class="role-line"></span>
+          <p class="hero-role" id="typedRole"></p>
+        </div>
+        <p class="hero-bio">
+          Computer Applications student passionate about building clean, functional digital experiences.
+          Quick learner with a positive attitude and readiness to gain hands-on work experience.
+        </p>
+        <div class="hero-btns">
+          <a href="#education" class="btn btn-primary">View Journey</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+        <div class="hero-socials">
+          <a href="mailto:harshitsaharan09@gmail.com" class="social-icon" title="Email" id="emailIcon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+            </svg>
+          </a>
+          <a href="tel:9758520720" class="social-icon" title="Phone" id="phoneIcon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z" />
+            </svg>
+          </a>
+          <a href="https://github.com/harshitsaharan" target="_blank" class="social-icon" title="GitHub"
+            id="githubIcon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2A10 10 0 0 0 2 12c0 4.4 2.9 8.2 6.8 9.5.5.1.7-.2.7-.5v-1.7C6.7 19.9 6.1 18 6.1 18c-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.7 9.7 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.8-2.3 4.7-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 22 12 10 10 0 0 0 12 2z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-photo-wrapper" id="heroPhoto">
+        <div class="photo-glow"></div>
+        <div class="photo-ring"></div>
+        <div class="photo-ring photo-ring-2"></div>
+        <div class="photo-frame">
+          <div class="photo-inner">
+            <!-- 
+              PHOTO INSTRUCTIONS:
+              To use your real photo, save it as "photo.jpg" in this portfolio folder
+              and it will automatically display. The cinematic teal/orange grading
+              overlay is applied via CSS on top of any image.
+            -->
+            <div class="photo-placeholder" id="photoPlaceholder">
+              <div class="photo-initials-wrap">
+                <div class="photo-initials-bg"></div>
+                <div class="photo-initials">HS</div>
+                <div class="photo-initials-sub">Harshit Saharan</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Floating badge -->
+        <div class="photo-badge">
+          <span class="badge-icon">🎓</span>
+          <div>
+            <strong>BCA Student</strong>
+            <small>IAMR • 2023 – 2026</small>
+          </div>
+        </div>
+        <!-- Accent corner lines -->
+        <div class="corner-tl"></div>
+        <div class="corner-br"></div>
+        <!-- Decorative floating tags -->
+        <div class="float-tag float-tag-1">
+          <span class="ft-dot"></span> Available for Projects
+        </div>
+        <div class="float-tag float-tag-2">
+          <span class="ft-dot ft-orange"></span> Delhi, India
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-hint">
+      <div class="scroll-dot"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about-section" id="about">
+    <div class="section-inner">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Who I <span class="accent">Am</span></h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            I'm <strong>Harshit Saharan</strong>, a dedicated Computer Applications student at
+            <strong>IAMR Duhai, Ghaziabad</strong>, pursuing my BCA degree. I'm enthusiastic about
+            software development, web technologies, and creating digital solutions.
+          </p>
+          <p>
+            With a foundation in Java, C, HTML, and CSS, I'm on a journey to become a full-stack
+            developer. I'm a quick learner who thrives in collaborative environments and embraces
+            new challenges with a positive attitude.
+          </p>
+          <div class="about-stats">
+            <div class="stat-card">
+              <span class="stat-num">2+</span>
+              <span class="stat-label">Languages</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">4+</span>
+              <span class="stat-label">Tech Skills</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">3</span>
+              <span class="stat-label">Hobbies</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-info reveal">
+          <div class="info-item">
+            <span class="info-icon">📧</span>
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:harshitsaharan09@gmail.com">harshitsaharan09@gmail.com</a>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">📞</span>
+            <div>
+              <strong>Phone</strong>
+              <span>+91 9758520720</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">📍</span>
+            <div>
+              <strong>Location</strong>
+              <span>Ashok Nagar, Shahdara, Delhi 110093</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">🗣️</span>
+            <div>
+              <strong>Languages</strong>
+              <span>English &amp; Hindi</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">🎵</span>
+            <div>
+              <strong>Hobbies</strong>
+              <span>Listening Music · Writing · Making Music</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section skills-section" id="skills">
+    <div class="section-inner">
+      <div class="section-label">Expertise</div>
+      <h2 class="section-title">My <span class="accent">Skills</span></h2>
+      <div class="skills-grid">
+
+        <div class="skill-card reveal" data-delay="0">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+          </div>
+          <h3>Java</h3>
+          <p>Object-Oriented Programming fundamentals, data structures, and basic application logic.</p>
+          <div class="skill-bar-wrapper">
+            <div class="skill-bar" data-width="65"></div>
+          </div>
+          <span class="skill-level">Beginner – Intermediate</span>
+        </div>
+
+        <div class="skill-card reveal" data-delay="100">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3>C Programming</h3>
+          <p>Fundamental programming concepts, memory management, and algorithm implementation.</p>
+          <div class="skill-bar-wrapper">
+            <div class="skill-bar" data-width="60"></div>
+          </div>
+          <span class="skill-level">Beginner – Intermediate</span>
+        </div>
+
+        <div class="skill-card reveal" data-delay="200">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zM3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 000 18M12.5 3a17 17 0 010 18" />
+            </svg>
+          </div>
+          <h3>HTML5</h3>
+          <p>Semantic markup, accessibility standards, and modern web page structure.</p>
+          <div class="skill-bar-wrapper">
+            <div class="skill-bar" data-width="75"></div>
+          </div>
+          <span class="skill-level">Intermediate</span>
+        </div>
+
+        <div class="skill-card reveal" data-delay="300">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                d="M7 21l-4-4 4-4M17 3l4 4-4 4M14 3l-4 18" />
+            </svg>
+          </div>
+          <h3>CSS3</h3>
+          <p>Styling, layouts, Flexbox, animations, and responsive design techniques.</p>
+          <div class="skill-bar-wrapper">
+            <div class="skill-bar" data-width="72"></div>
+          </div>
+          <span class="skill-level">Intermediate</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section edu-section" id="education">
+    <div class="section-inner">
+      <div class="section-label">Background</div>
+      <h2 class="section-title">My <span class="accent">Education</span></h2>
+      <div class="timeline">
+
+        <div class="timeline-item reveal" data-delay="0">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-date">2023 – 2026 · Current</span>
+            <h3>Bachelor of Computer Applications (BCA)</h3>
+            <h4>Institute of Applied Medicine and Research (IAMR), Duhai, Ghaziabad</h4>
+            <p>Pursuing BCA with focus on computer applications, programming, and digital technologies. Building a
+              strong foundation in software development.</p>
+            <div class="timeline-tags">
+              <span>Computer Science</span><span>Programming</span><span>Web Dev</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal" data-delay="150">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-date">Completed</span>
+            <h3>Intermediate &amp; High School</h3>
+            <h4>G.B.S.S. School — CBSE Board</h4>
+            <p>Completed both intermediate and high school education under the Central Board of Secondary Education
+              (CBSE) with a focus on core subjects.</p>
+            <div class="timeline-tags">
+              <span>CBSE</span><span>Arts</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact-section" id="contact">
+    <div class="section-inner">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Let's <span class="accent">Connect</span></h2>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <p>Whether you have an opportunity, project, or just want to say hello — my inbox is always open!</p>
+          <div class="contact-card">
+            <div class="contact-icon">📧</div>
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:harshitsaharan09@gmail.com">harshitsaharan09@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon">📞</div>
+            <div>
+              <strong>Phone</strong>
+              <a href="tel:9758520720">+91 9758520720</a>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon">📍</div>
+            <div>
+              <strong>Location</strong>
+              <span>Ashok Nagar, Shahdara, Delhi 110093</span>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contactForm">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Your message here..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="sendBtn">Send Message</button>
+          <div class="form-success" id="formSuccess">✅ Message sent successfully!</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">HS<span class="dot">.</span></div>
+      <p>© 2025 Harshit Saharan. Crafted with passion &amp; code.</p>
+      <div class="footer-links">
+        <a href="mailto:harshitsaharan09@gmail.com">Email</a>
+        <span>·</span>
+        <a href="tel:9758520720">Phone</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Auto-load photo if photo.jpg exists in folder
+    (function () {
+      const img = new Image();
+      img.onload = function () {
+        const placeholder = document.getElementById('photoPlaceholder');
+        if (placeholder) {
+          placeholder.innerHTML = '<img src="photo.jpg" alt="Harshit Saharan" />';
+        }
+      };
+      img.onerror = function () { /* Keep initials placeholder */ };
+      img.src = 'photo.jpg';
+    })();
+  </script>
+</body>
+
+</html>
